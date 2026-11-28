@@ -106,7 +106,9 @@ function recordPractice(correct) {
   updateProgress();
 }
 
-/* Use only voices marked as local by the browser; never select a cloud voice. */
+/* iOS WebKit reports localService=false for ALL voices (even built-in ones),
+   so never filter on localService — pick any English voice, and if none is
+   listed, speak anyway with lang only and let the system choose. */
 let speechGeneration = 0;
 let activeUtterance = null;
 function stopSpeech() {
@@ -114,7 +116,7 @@ function stopSpeech() {
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   activeUtterance = null;
 }
-async function getLocalEnglishVoice() {
+async function getEnglishVoice() {
   const synth = window.speechSynthesis;
   let voices = synth.getVoices();
   if (!voices.length) {
@@ -126,8 +128,8 @@ async function getLocalEnglishVoice() {
     });
     voices = synth.getVoices();
   }
-  const local = voices.filter((voice) => voice.localService && /^en(?:[-_]|$)/i.test(voice.lang));
-  return local.find((voice) => /^en[-_]US$/i.test(voice.lang)) || local[0] || null;
+  const english = voices.filter((voice) => /^en(?:[-_]|$)/i.test(voice.lang));
+  return english.find((voice) => /^en[-_]US$/i.test(voice.lang)) || english[0] || null;
 }
 async function speak(text) {
   if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
@@ -136,14 +138,10 @@ async function speak(text) {
   }
   stopSpeech();
   const generation = speechGeneration;
-  const voice = await getLocalEnglishVoice();
+  const voice = await getEnglishVoice();
   if (generation !== speechGeneration) return false;
-  if (!voice) {
-    toast("未找到本机英语语音。请在系统设置中下载英语离线语音包，再重新打开小课堂。");
-    return false;
-  }
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.voice = voice;
+  if (voice) utterance.voice = voice;
   utterance.lang = "en-US";
   utterance.rate = 0.85;
   utterance.pitch = 1;
