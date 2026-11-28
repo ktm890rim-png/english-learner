@@ -5,7 +5,7 @@ const PHONETICS = [
     "id": "p01",
     "group": "元音",
     "kind": "单元音",
-    "symbol": "/i:/",
+    "symbol": "/iː/",
     "tip": "嘴角向两侧展开，舌前部抬高，声音拉长。",
     "examples": [
       {
@@ -81,7 +81,7 @@ const PHONETICS = [
     "id": "p05",
     "group": "元音",
     "kind": "单元音",
-    "symbol": "/ɑ:/",
+    "symbol": "/ɑː/",
     "tip": "嘴张大，舌身放低并后缩，声音拉长。",
     "examples": [
       {
@@ -119,7 +119,7 @@ const PHONETICS = [
     "id": "p07",
     "group": "元音",
     "kind": "单元音",
-    "symbol": "/ɔ:/",
+    "symbol": "/ɔː/",
     "tip": "双唇收圆并略向前，舌后部抬起，声音拉长。",
     "examples": [
       {
@@ -157,7 +157,7 @@ const PHONETICS = [
     "id": "p09",
     "group": "元音",
     "kind": "单元音",
-    "symbol": "/u:/",
+    "symbol": "/uː/",
     "tip": "双唇收圆向前突出，舌后部抬高，声音拉长。",
     "examples": [
       {
@@ -195,7 +195,7 @@ const PHONETICS = [
     "id": "p11",
     "group": "元音",
     "kind": "单元音",
-    "symbol": "/ɜ:/",
+    "symbol": "/ɜː/",
     "tip": "双唇放松微张，舌身居中，声音拉长。",
     "examples": [
       {
@@ -922,8 +922,8 @@ const WORDS = [
     "en": "zero",
     "ipa": "/ˈzɪərəʊ/",
     "zh": "零",
-    "example": "The score is zero.",
-    "translation": "分数是零。"
+    "example": "Zero apples.",
+    "translation": "零个苹果。"
   },
   {
     "id": "w002",
@@ -1263,18 +1263,18 @@ const WORDS = [
     "group": "家庭",
     "en": "sister",
     "ipa": "/ˈsɪstə/",
-    "zh": "姐妹",
+    "zh": "姐姐；妹妹（英语不区分长幼）",
     "example": "This is my sister.",
-    "translation": "这是我的姐妹。"
+    "translation": "这是我姐姐。（也可指妹妹。）"
   },
   {
     "id": "w040",
     "group": "家庭",
     "en": "brother",
     "ipa": "/ˈbrʌðə/",
-    "zh": "兄弟",
+    "zh": "哥哥；弟弟（英语不区分长幼）",
     "example": "My brother is tall.",
-    "translation": "我的兄弟个子高。"
+    "translation": "我哥哥个子很高。（也可指弟弟。）"
   },
   {
     "id": "w041",
@@ -1471,8 +1471,8 @@ const WORDS = [
     "en": "tooth",
     "ipa": "/tuːθ/",
     "zh": "牙齿",
-    "example": "I have a loose tooth.",
-    "translation": "我有一颗松动的牙齿。"
+    "example": "This is my tooth.",
+    "translation": "这是我的牙齿。"
   },
   {
     "id": "w063",
@@ -1588,8 +1588,8 @@ const WORDS = [
     "en": "heart",
     "ipa": "/hɑːt/",
     "zh": "心脏",
-    "example": "My heart beats fast.",
-    "translation": "我的心跳得很快。"
+    "example": "This is my heart.",
+    "translation": "这是我的心脏。"
   },
   {
     "id": "w076",
@@ -1597,8 +1597,8 @@ const WORDS = [
     "en": "body",
     "ipa": "/ˈbɒdi/",
     "zh": "身体",
-    "example": "Exercise is good for your body.",
-    "translation": "运动对你的身体有好处。"
+    "example": "This is my body.",
+    "translation": "这是我的身体。"
   },
   {
     "id": "w077",
@@ -1949,7 +1949,7 @@ const WORDS = [
     "ipa": "/hen/",
     "zh": "母鸡",
     "example": "The hen has an egg.",
-    "translation": "这只母鸡下了一个蛋。"
+    "translation": "这只母鸡有一个蛋。"
   },
   {
     "id": "w116",
@@ -2381,7 +2381,7 @@ const WORDS = [
     "ipa": "/duː/",
     "zh": "做",
     "example": "I do my homework.",
-    "translation": "我做我的家庭作业。"
+    "translation": "我做作业。"
   },
   {
     "id": "w164",
@@ -2759,7 +2759,7 @@ const WORDS = [
     "ipa": "/ˈhəʊmwɜːk/",
     "zh": "家庭作业",
     "example": "I do my homework at home.",
-    "translation": "我在家做家庭作业。"
+    "translation": "我在家做作业。"
   },
   {
     "id": "w206",
@@ -3134,6 +3134,30 @@ const SENTENCES = [
     "zh": "明天见。"
   },
   {
+    "id": "s57",
+    "group": "礼貌与沟通",
+    "en": "Excuse me.",
+    "zh": "打扰一下。"
+  },
+  {
+    "id": "s58",
+    "group": "礼貌与沟通",
+    "en": "I do not understand.",
+    "zh": "我不明白。"
+  },
+  {
+    "id": "s17",
+    "group": "礼貌与沟通",
+    "en": "Please speak slowly.",
+    "zh": "请说慢一点。"
+  },
+  {
+    "id": "s59",
+    "group": "礼貌与沟通",
+    "en": "Could you say that again, please?",
+    "zh": "请再说一遍好吗？"
+  },
+  {
     "id": "s10",
     "group": "自我介绍",
     "en": "My name is Li Ming.",
@@ -3176,10 +3200,10 @@ const SENTENCES = [
     "zh": "我会说一点英语。"
   },
   {
-    "id": "s17",
-    "group": "自我介绍",
-    "en": "Please speak slowly.",
-    "zh": "请说慢一点。"
+    "id": "s26",
+    "group": "购物",
+    "en": "I need a bag, please.",
+    "zh": "请给我一个袋子。"
   },
   {
     "id": "s18",
@@ -3197,19 +3221,22 @@ const SENTENCES = [
     "id": "s20",
     "group": "购物",
     "en": "Do you have a smaller one?",
-    "zh": "有小一点的吗？"
+    "zh": "有小一点的吗？",
+    "note": "进阶表达：small / big 是小 / 大，smaller / bigger 是更小 / 更大；one 代指前面说过的东西。可先整句听读。"
   },
   {
     "id": "s21",
     "group": "购物",
     "en": "Do you have a bigger one?",
-    "zh": "有大一点的吗？"
+    "zh": "有大一点的吗？",
+    "note": "进阶表达：small / big 是小 / 大，smaller / bigger 是更小 / 更大；one 代指前面说过的东西。可先整句听读。"
   },
   {
     "id": "s22",
     "group": "购物",
     "en": "Can I try it on?",
-    "zh": "我可以试穿吗？"
+    "zh": "我可以试穿吗？",
+    "note": "进阶表达：try it on 表示试穿它。先学 I need…（我需要……），再把这句当作请求整句记忆。"
   },
   {
     "id": "s23",
@@ -3228,12 +3255,6 @@ const SENTENCES = [
     "group": "购物",
     "en": "I am just looking, thank you.",
     "zh": "我只是看看，谢谢。"
-  },
-  {
-    "id": "s26",
-    "group": "购物",
-    "en": "I need a bag, please.",
-    "zh": "请给我一个袋子。"
   },
   {
     "id": "s27",
@@ -3279,9 +3300,10 @@ const SENTENCES = [
   },
   {
     "id": "s34",
-    "group": "吃饭",
+    "group": "健康安全（选学）",
     "en": "I am allergic to peanuts.",
-    "zh": "我对花生过敏。"
+    "zh": "我对花生过敏。",
+    "note": "选学词块：allergic to 表示“对……过敏”，peanuts 是“花生”。先理解这几个词，再听读整句。"
   },
   {
     "id": "s35",
@@ -3365,7 +3387,8 @@ const SENTENCES = [
     "id": "s48",
     "group": "时间日期",
     "en": "Today is Monday.",
-    "zh": "今天是星期一。"
+    "zh": "今天是星期一。",
+    "note": "先到语法页学习“星期与日期”及数字课程的月份、序数词，再尝试替换成自己的日期。"
   },
   {
     "id": "s49",
@@ -3377,13 +3400,15 @@ const SENTENCES = [
     "id": "s50",
     "group": "时间日期",
     "en": "It is June first.",
-    "zh": "今天是六月一日。"
+    "zh": "今天是六月一日。",
+    "note": "先到语法页学习“星期与日期”及数字课程的月份、序数词，再尝试替换成自己的日期。"
   },
   {
     "id": "s51",
     "group": "时间日期",
     "en": "When is your birthday?",
-    "zh": "你的生日是什么时候？"
+    "zh": "你的生日是什么时候？",
+    "note": "先到语法页学习“星期与日期”及数字课程的月份、序数词，再尝试替换成自己的日期。"
   },
   {
     "id": "s52",
@@ -3416,28 +3441,9 @@ const SENTENCES = [
     "zh": "没关系。"
   },
   {
-    "id": "s57",
-    "group": "感谢道歉",
-    "en": "Excuse me.",
-    "zh": "打扰一下。"
-  },
-  {
-    "id": "s58",
-    "group": "感谢道歉",
-    "en": "I do not understand.",
-    "zh": "我不明白。"
-  },
-  {
-    "id": "s59",
-    "group": "感谢道歉",
-    "en": "Could you say that again, please?",
-    "zh": "请再说一遍好吗？"
-  },
-  {
     "id": "s60",
     "group": "感谢道歉",
     "en": "Thank you for your help.",
     "zh": "谢谢你的帮助。"
   }
 ];
-

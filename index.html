@@ -4,15 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#b74b24">
-  <meta name="description" content="给零基础学习者的英语小课堂：48个音标、240个单词、60个日常句子，轻松离线学英语。">
+  <meta name="description" content="给零基础学习者的英语小课堂：音标、主题单词、生活句子、语法与场景对话，轻松离线学英语。">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="学英语">
   <title>英语从零开始 · 每天学一点</title>
   <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./style.css">
   <script src="./data.js" defer></script>
+  <script src="./content/dialogue-checkin.js" defer></script>
+  <script src="./content/dialogue-directions.js" defer></script>
+  <script src="./content/dialogues.js" defer></script>
+  <script src="./content/foundations.js" defer></script>
+  <script src="./content/grammar1.js" defer></script>
+  <script src="./content/grammar2.js" defer></script>
+  <script src="./content/grammar3.js" defer></script>
+  <script src="./content/intro.js" defer></script>
+  <script src="./content/minimal-pairs.js" defer></script>
+  <script src="./content/numbers.js" defer></script>
+  <script src="./content/phrases.js" defer></script>
+  <script src="./content/sentences-airport.js" defer></script>
+  <script src="./content/sentences-bank.js" defer></script>
+  <script src="./content/sentences-border.js" defer></script>
+  <script src="./content/sentences-emergency.js" defer></script>
+  <script src="./content/sentences-food.js" defer></script>
+  <script src="./content/sentences-hotel.js" defer></script>
+  <script src="./content/sentences-living.js" defer></script>
+  <script src="./content/sentences-medical.js" defer></script>
+  <script src="./content/sentences-shopping.js" defer></script>
+  <script src="./content/sentences-social.js" defer></script>
+  <script src="./content/sentences-transport.js" defer></script>
+  <script src="./content/words-food.js" defer></script>
+  <script src="./content/words-health.js" defer></script>
+  <script src="./content/words-life.js" defer></script>
+  <script src="./content/words-travel.js" defer></script>
+  <script src="./content-loader.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -36,25 +64,29 @@
     <section id="home" class="view" aria-labelledby="home-title">
       <div class="page-heading"><div><p class="eyebrow">YOUR LITTLE ENGLISH CLASS</p><h1 id="home-title">今天，也学一点英语<span class="accent">。</span></h1><p class="intro">不用着急。从一个发音、一个单词开始。</p></div><span class="date-chip" id="today-label"></span></div>
       <section class="progress-hero" aria-labelledby="progress-title">
-        <div class="hero-copy"><span class="hero-label"><svg class="icon"><use href="#i-leaf"/></svg> 每一小步，都算进步</span><h2 id="progress-title">你的英语，正在发芽</h2><p>认识一个新单词，就离世界更近一点。</p><div class="hero-stats"><div><strong id="home-learned">0<span> / 240</span></strong><span>已学会的单词</span></div><div><strong id="home-today">0<span> 次</span></strong><span>今天的练习</span></div></div><button class="button primary" data-go="words">开始学单词 <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div class="hero-copy"><span class="hero-label"><svg class="icon"><use href="#i-leaf"/></svg> 每一小步，都算进步</span><h2 id="progress-title">你的英语，正在发芽</h2><p>认识一个新单词，就离世界更近一点。</p><div class="hero-stats"><div><strong id="home-learned">0<span> / 240</span></strong><span>已学会的单词</span></div><div><strong id="home-today">0<span> 次</span></strong><span>今天的练习</span></div></div><button class="button primary" data-go="phonetics">先听发音 <svg class="icon"><use href="#i-arrow"/></svg></button></div>
         <div class="progress-ring-wrap"><svg class="progress-ring" viewBox="0 0 160 160" role="img" aria-label="已学会单词进度 0%" id="progress-ring"><circle class="ring-track" cx="80" cy="80" r="67"/><circle class="ring-value" id="ring-value" cx="80" cy="80" r="67"/><text x="80" y="76" class="ring-percent" id="ring-percent">0%</text><text x="80" y="103" class="ring-caption">一点点积累</text></svg><span class="ring-flower" aria-hidden="true">✳</span></div>
       </section>
       <div class="section-heading"><h2>选一扇门，开始学习</h2><span class="muted">每天 10 分钟就很好</span></div>
       <div class="module-grid">
         <button class="module-card peach" data-go="phonetics"><span class="module-symbol" aria-hidden="true">/ə/</span><span class="module-info"><small>01 · 先听见声音</small><strong>学音标</strong><span>48 个音标，找到发音的感觉</span></span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
-        <button class="module-card sage" data-go="words"><span class="module-symbol" aria-hidden="true">Aa</span><span class="module-info"><small>02 · 认识新朋友</small><strong>记单词</strong><span>240 个单词，从身边事物学起</span></span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
-        <button class="module-card lavender" data-go="sentences"><span class="module-symbol" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span><span class="module-info"><small>03 · 试着说出来</small><strong>学句子</strong><span>60 句日常表达，让英语开口</span></span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+        <button class="module-card sage" data-go="words"><span class="module-symbol" aria-hidden="true">Aa</span><span class="module-info"><small>02 · 认识新朋友</small><strong>记单词</strong><span><span id="home-word-count"></span>，从起步词学起</span></span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+        <button class="module-card lavender" data-go="sentences"><span class="module-symbol" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span><span class="module-info"><small>03 · 试着说出来</small><strong>学句子</strong><span><span id="home-sentence-count"></span>，让英语开口</span></span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
         <button class="module-card yellow" data-go="practice"><span class="module-symbol" aria-hidden="true"><svg class="icon"><use href="#i-pencil"/></svg></span><span class="module-info"><small>04 · 温故而知新</small><strong>小小练习</strong><span>拼一拼、听一听、跟着读</span></span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+        <button class="module-card sage" data-go="grammar"><span class="module-symbol" aria-hidden="true">am</span><span class="module-info"><small>05 · 学会造句</small><strong>学语法</strong><span>中文讲解、例句、随堂练习与数字</span></span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+        <button class="module-card lavender" data-go="dialogues"><span class="module-symbol" aria-hidden="true">Hi</span><span class="module-info"><small>06 · 一句句对话</small><strong>练对话</strong><span>机场、酒店与生活场景，逐句跟读</span></span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
       </div>
-      <section class="start-guide" aria-labelledby="guide-title"><span class="guide-number" aria-hidden="true">起点</span><div><h2 id="guide-title">第一次来？这样学就可以</h2><p>先听音标 → 选 5 个单词 → 读一句日常用语 → 做一次练习。<br>不必一次记住，明天再见一面。</p></div></section>
-      <section class="offline-note" aria-labelledby="offline-title"><svg class="icon"><use href="#i-download"/></svg><div><h2 id="offline-title">把小课堂，装进口袋</h2><p>发音用手机自带语音，离线可用。</p><p class="small">请先在系统设置中安装英语离线语音包。首次打开后，等右上角显示“已就绪 · 可离线”再断网。学习进度只保存在当前设备浏览器；清除网站数据会删除进度。</p><p class="small" id="install-help">手机浏览器菜单中选择“添加到主屏幕”或“安装应用”；iPhone 可在 Safari 的“分享”菜单中添加。</p><button class="button secondary" id="install-button" hidden><svg class="icon"><use href="#i-download"/></svg> 安装到主屏幕</button></div></section>
+      <section class="start-guide" aria-labelledby="guide-title"><span class="guide-number" aria-hidden="true">起点</span><div><h2 id="guide-title">第一次来？这样学就可以</h2><p>先听发音对比 → 看“语法”的零基础起步 → 学 5 个起步词 → 读问候句 → 练习已学词。<br>不必一次记住，明天再见一面。</p></div></section>
+      <section class="offline-note" aria-labelledby="offline-title"><svg class="icon"><use href="#i-download"/></svg><div><h2 id="offline-title">把小课堂，装进口袋</h2><p>课程可缓存到手机；朗读依赖手机已安装的英语语音包。</p><p class="small">请先在系统设置中安装英语离线语音包。首次打开后，等右上角显示“课程已可离线”再断网，并再次测试英语朗读。课程缓存就绪不代表语音已能离线使用。学习进度只保存在当前浏览器；Safari 与主屏幕应用可能有各自的进度。清除网站数据或重新安装可能丢失进度，请定期备份。</p><p class="small" id="install-help">手机浏览器菜单中选择“添加到主屏幕”或“安装应用”；iPhone 可在 Safari 的“分享”菜单中添加。</p><button class="button secondary" id="install-button" hidden><svg class="icon"><use href="#i-download"/></svg> 安装到主屏幕</button></div></section>
       <p class="page-foot">零基础也没关系。你已经开始了。</p>
     </section>
     <section id="phonetics" class="view" aria-labelledby="phonetics-title" hidden>
       <div class="page-heading"><div><p class="eyebrow">01 / LISTEN TO THE SOUNDS</p><h1 id="phonetics-title">从声音开始</h1><p class="intro">点一点音标卡，听例词，再慢慢跟着读。</p></div><span class="count-badge">48 个音标</span></div>
-      <div class="tip-box">嘴巴、舌头慢慢找位置。<strong>:</strong> 表示声音拉长；/ / 里是发音，不是单词拼写。卡片朗读的是两个例词。</div>
+      <div class="tip-box">嘴巴、舌头慢慢找位置。<strong>ː</strong> 表示声音拉长；/ / 里是发音，不是单词拼写。卡片朗读的是两个例词。</div>
       <div class="filter-row" id="phonetic-filters" role="group" aria-label="筛选音标"><button class="chip active" data-phonetic="全部" aria-pressed="true">全部 48</button><button class="chip" data-phonetic="元音" aria-pressed="false">元音 20</button><button class="chip" data-phonetic="辅音" aria-pressed="false">辅音 28</button></div>
       <p class="small muted pronunciation-note">采用常见的 48 音教学表（含 /tr/、/dr/、/ts/、/dz/ 四组辅音组合）。例词音标以常见英式标注为主；语音为美式英语，口音可能略有不同。</p>
+      <div class="tip-box">先试 /ɪ/、/iː/、/s/、/t/，再连读 sit。较难例词和辅音组合可留作进阶查阅，不必一次背完。<button class="button secondary" data-go="grammar">下一步：零基础起步</button></div>
+      <section class="study-group" aria-labelledby="pairs-title"><h2 id="pairs-title">易混发音对比</h2><p class="intro">分别点两个词，比较口型和声音，再听例句。</p><div id="minimal-pair-list" class="word-grid"></div></section>
       <div id="phonetic-list"></div>
     </section>
     <section id="words" class="view" aria-labelledby="words-title" hidden>
@@ -62,15 +94,28 @@
       <div class="search-toolbar"><div class="search-field"><label for="word-search">查找单词</label><input id="word-search" type="search" placeholder="输入英语或中文，如 apple / 苹果" autocomplete="off"></div><div class="select-field"><label for="word-status">学习状态</label><select id="word-status"><option value="all">全部单词</option><option value="new">还没学会</option><option value="learned">已经学会</option></select></div></div>
       <div class="filter-row" id="word-filters" role="group" aria-label="单词主题"></div>
       <p id="word-result-count" class="result-count" role="status"></p>
-      <div id="word-list"></div>
+      <div id="word-list"></div><button class="button secondary" data-go="practice">下一步：练习已学词</button>
     </section>
     <section id="sentences" class="view" aria-labelledby="sentences-title" hidden>
-      <div class="page-heading"><div><p class="eyebrow">03 / LITTLE TALKS, BIG STEPS</p><h1 id="sentences-title">把英语说进生活</h1><p class="intro">点一下句子听发音，再跟着轻轻说一遍。</p></div><span class="count-badge">60 句日常用语</span></div>
+      <div class="page-heading"><div><p class="eyebrow">03 / LITTLE TALKS, BIG STEPS</p><h1 id="sentences-title">把英语说进生活</h1><p class="intro">点一下句子听发音，再跟着轻轻说一遍。</p></div><span class="count-badge" id="sentence-count"></span></div>
       <div class="filter-row" id="sentence-filters" role="group" aria-label="句子场景"></div>
       <div id="sentence-list"></div>
     </section>
+    <section id="grammar" class="view" aria-labelledby="grammar-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">GRAMMAR / STEP BY STEP</p><h1 id="grammar-title">一步步学语法</h1><p class="intro">先看中文讲解，听例句，再做随堂练习。数字、时间、日期也在这里。</p></div><span class="count-badge" id="grammar-count"></span></div>
+      <div class="filter-row" id="grammar-filters" role="group" aria-label="语法课程分类"></div>
+      <p class="tip-box">检查不区分大小写、句末标点和常见缩写。填空只需填缺少的词，也可以写完整句子。翻译题按参考表达核对；其他合理说法可对照参考答案学习。</p>
+      <div id="grammar-list"></div>
+    </section>
+    <section id="dialogues" class="view" aria-labelledby="dialogues-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">DIALOGUES / TALK TOGETHER</p><h1 id="dialogues-title">在场景里开口</h1><p class="intro">选择一个场景，点每句英文听发音。可以和家人分别扮演两个角色。</p></div><span class="count-badge" id="dialogue-count"></span></div>
+      <label for="dialogue-select">选择对话场景</label><select id="dialogue-select"><option value="all">全部场景</option></select>
+      <div id="dialogue-list"></div>
+    </section>
     <section id="practice" class="view" aria-labelledby="practice-title" hidden>
       <div class="page-heading"><div><p class="eyebrow">04 / A LITTLE PRACTICE</p><h1 id="practice-title">练一点，记得更牢</h1><p class="intro">答错也没关系，每一次尝试都在进步。</p></div><span class="count-badge" id="practice-total">累计练习 0 次</span></div>
+      <label for="practice-scope">练习范围</label><select id="practice-scope"><option value="learned">已学会的单词（没有时先练 5 个起步词）</option><option value="starter">5 个起步词 / 5 句问候</option><option value="group">当前单词 / 句子主题</option><option value="all">全库随机练习（进阶）</option></select><p id="practice-pool-note" class="small muted" role="status"></p>
+      <label class="support-option"><input id="shadowing-support" type="checkbox" checked> 跟读时先显示英文（初学推荐）</label><p id="shadowing-model" class="tip-box" lang="en" hidden></p>
       <div class="practice-tabs" role="tablist" aria-label="练习模式"><button id="tab-spelling" role="tab" aria-selected="true" aria-controls="practice-panel" data-mode="spelling">拼写练习</button><button id="tab-dictation" role="tab" aria-selected="false" aria-controls="practice-panel" tabindex="-1" data-mode="dictation">听写练习</button><button id="tab-shadowing" role="tab" aria-selected="false" aria-controls="practice-panel" tabindex="-1" data-mode="shadowing">句子跟读</button></div>
       <section class="practice-card" id="practice-panel" role="tabpanel" aria-labelledby="tab-spelling" tabindex="0">
         <div class="exercise-top"><span class="exercise-tag" id="exercise-tag">想一想，怎么拼？</span><span class="small muted" id="exercise-score">答对 0 / 0 题</span></div>
@@ -80,13 +125,14 @@
         <form id="answer-form" novalidate><label for="answer-input">输入英语单词</label><input id="answer-input" type="text" inputmode="text" lang="en" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" aria-describedby="answer-help"><p class="small muted" id="answer-help">不区分大小写。输入后按回车，也可以检查答案。</p><button class="button primary" type="submit" id="check-answer">检查答案 <svg class="icon"><use href="#i-check"/></svg></button></form>
         <div id="answer-feedback" class="feedback" role="status" aria-live="polite"></div>
         <div id="answer-reveal" class="answer-reveal" hidden></div>
-        <div class="exercise-actions"><button class="button secondary" id="reveal-sentence" hidden>显示英文</button><button class="button primary" id="complete-shadowing" hidden>我已跟读，下一句 <svg class="icon"><use href="#i-arrow"/></svg></button><button class="button text-button" id="next-exercise">换一个词 <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div class="exercise-actions"><button class="button secondary" id="learn-answer">不会，先学这个词</button><button class="button secondary" id="retry-answer" hidden>再试一次（另计一次）</button><button class="button secondary" id="reveal-sentence" hidden>显示英文</button><button class="button primary" id="complete-shadowing" hidden>我已跟读，下一句 <svg class="icon"><use href="#i-arrow"/></svg></button><button class="button text-button" id="next-exercise">换一个词 <svg class="icon"><use href="#i-arrow"/></svg></button></div>
       </section>
       <p class="practice-help" id="practice-help">每天练几题就好。只有提交的答案才会计入练习次数。</p>
       <div class="practice-summary"><div><strong id="score-correct">0</strong><span>拼写 / 听写答对</span></div><div><strong id="score-answered">0</strong><span>累计答题</span></div><div><strong id="score-shadowing">0</strong><span>完成跟读</span></div></div>
     </section>
+    <aside class="speech-tools" aria-label="英语朗读帮助"><p id="speech-status" role="status">英语朗读需要设备语音包；请先测试，并在断网后再试一次。</p><button class="button secondary" id="test-speech">测试英语发音</button><button class="button secondary" id="stop-speech">停止朗读</button><details><summary>发音与进度帮助</summary><p>iPhone：在系统设置的“辅助功能”中找到“朗读内容”或“朗读与语音”，下载英语声音。Android：在系统设置搜索“文字转语音”，下载英语语音数据。朗读失败仍可学习文字和做拼写题。</p><p>请尽量只在一个窗口学习，避免不支持同步保存的浏览器覆盖进度。Safari 与主屏幕应用的进度可能不相通，可通过下面的文字备份转移。</p><label for="progress-backup">进度备份（复制保存；恢复时粘贴）</label><textarea id="progress-backup" rows="4" spellcheck="false"></textarea><button class="button secondary" id="export-progress">生成备份文字</button><button class="button secondary" id="import-progress">恢复备份</button></details></aside>
   </main>
-  <nav class="bottom-nav" aria-label="主要导航"><div class="nav-inner"><a href="#home" class="nav-item active" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>首页</span></a><a href="#phonetics" class="nav-item"><svg class="icon"><use href="#i-sound"/></svg><span>音标</span></a><a href="#words" class="nav-item"><svg class="icon"><use href="#i-book"/></svg><span>单词</span></a><a href="#sentences" class="nav-item"><svg class="icon"><use href="#i-chat"/></svg><span>句子</span></a><a href="#practice" class="nav-item"><svg class="icon"><use href="#i-pencil"/></svg><span>练习</span></a></div></nav>
+  <nav class="bottom-nav" aria-label="主要导航"><div class="nav-inner"><a href="#home" class="nav-item active" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>首页</span></a><a href="#phonetics" class="nav-item"><svg class="icon"><use href="#i-sound"/></svg><span>音标</span></a><a href="#words" class="nav-item"><svg class="icon"><use href="#i-book"/></svg><span>单词</span></a><a href="#sentences" class="nav-item"><svg class="icon"><use href="#i-chat"/></svg><span>句子</span></a><a href="#grammar" class="nav-item"><svg class="icon"><use href="#i-book"/></svg><span>语法</span></a><a href="#dialogues" class="nav-item"><svg class="icon"><use href="#i-chat"/></svg><span>对话</span></a><a href="#practice" class="nav-item"><svg class="icon"><use href="#i-pencil"/></svg><span>练习</span></a></div></nav>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <noscript><div class="noscript">请开启浏览器的 JavaScript 功能来使用离线小课堂。</div></noscript>
 </body>

@@ -12,3 +12,54 @@
 .tap-speak { cursor: pointer; }
 .tap-speak:active { opacity: 0.6; }
 .word-en svg { width: 0.55em; height: 0.55em; vertical-align: baseline; opacity: 0.55; }
+
+/* Keep the existing paper-and-terracotta UI readable as the library grows. */
+.nav-inner{max-width:850px;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.nav-item{font-size:18px;min-width:0;min-height:64px}
+.site-header{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));flex-wrap:wrap}
+main{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.bottom-nav{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
+.toast{max-width:calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));bottom:calc(110px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+.connection,.count-badge,.start-guide p,.start-guide h2,.offline-note p,.offline-note .small,.offline-note h2,.learn-text,.practice-help,.practice-summary span,.module-info>span,.result-count,.exercise-instruction,#answer-help,.word-actions .button,.phonetic-kind,.phonetic-example .meaning,.word-example .translation,.pronunciation-note,.intro{font-size:18px}
+.connection{max-width:none;flex-wrap:wrap;text-align:left}
+.count-badge{white-space:normal}
+.module-info>span{max-width:none}
+.module-info small{font-size:14px}
+input::placeholder{color:#726b60;opacity:1}
+.page-foot{color:#726b60;font-size:16px}
+input,select,textarea{border-color:#8a8070;border-width:2px}
+.chip,.word-actions .button{min-height:48px}
+.chip,.button,label,.practice-tabs button,.exercise-actions .button,.exercise-tag,.exercise-top .small{font-size:18px}
+.lesson-card{margin:22px 0;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);min-width:0}
+.lesson-card>p{margin:12px 0 20px;line-height:1.9}
+.lesson-card .sentence-grid{margin:16px 0}
+.lesson-practice{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.lesson-practice .button{margin-top:12px}
+.lesson-practice .feedback:empty{display:none}
+.dialogue-lines{padding:0;list-style:none;counter-reset:dialogue}
+.dialogue-lines li{margin:20px 0;counter-increment:dialogue}
+.dialogue-speaker{font-size:18px;font-weight:650;margin-bottom:6px;color:var(--orange)}
+.dialogue-speaker::before{content:counter(dialogue) ". ";font-variant-numeric:tabular-nums}
+.dialogue-lines .sentence-card{width:100%}
+.dialogue-lines .small{margin-top:8px}
+.sentence-card>span,.module-info{min-width:0;overflow-wrap:anywhere}
+.intro-template{gap:12px}
+.intro-template h3,.sentence-en,.lesson-card p{overflow-wrap:anywhere}
+.pair-word{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.pair-word p{margin:6px 0}
+.pair-word .translation{color:var(--muted)}
+.speech-tools{margin-top:36px;padding:20px;border-top:1px solid var(--line);font-size:18px}
+.speech-tools .button{margin:12px 8px 12px 0}
+#speech-status{font-size:18px;color:var(--muted)}
+details{margin:16px 0}
+summary{cursor:pointer;font-size:18px;min-height:48px;padding:12px 0;color:var(--orange);font-weight:650}
+textarea{width:100%;font:inherit;border-radius:11px;padding:12px;background:var(--surface);color:var(--ink);min-height:120px}
+textarea:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.support-option{display:flex;align-items:center;gap:10px;margin:16px 0}
+.support-option input{width:24px;min-height:24px;height:24px;flex-shrink:0;accent-color:var(--orange)}
+#shadowing-model{max-width:750px;margin:16px auto;font-size:23px}
+#minimal-pair-list{margin-top:20px}
+@media(max-width:540px){.lesson-card{padding:20px}.exercise-top{flex-wrap:wrap}.practice-tabs button{font-size:18px;padding:10px 2px}.sentence-count{white-space:normal}.progress-hero{flex-wrap:wrap}.hero-copy>p{font-size:18px;max-width:none}.progress-ring-wrap{margin:12px auto}.module-grid{grid-template-columns:1fr}.module-card{flex-direction:row;align-items:center;padding:20px}.module-card .arrow{position:static;flex-shrink:0}.hero-label{font-size:16px}.hero-stats div>span{font-size:18px}.hero-copy .button{font-size:18px}.phonetic-kind{font-size:18px}}
+@media(max-width:359px){.brand{font-size:18px}.nav-item{font-size:18px}.module-info small{font-size:14px}.module-info>span{font-size:18px}.site-header{margin:0}.practice-tabs{grid-template-columns:1fr}.practice-tabs button{min-height:48px}}
+@media(max-width:540px){.nav-inner{gap:0}.nav-item span{max-width:100%;overflow-wrap:anywhere;text-align:center}}
+input,select,textarea,.hero-copy .button,#practice-pool-note{font-size:18px}
