@@ -7,3 +7,8 @@
 @media(max-width:359px){main{padding-left:14px;padding-right:14px}.site-header{margin:0 14px}.brand{font-size:16px}.progress-ring-wrap{width:73px}.hero-stats{gap:12px}.hero-stats>div+div{padding-left:12px}.hero-copy h2{font-size:21px}.hero-copy>p{font-size:12px}.module-info small{font-size:9px}.module-info>span{font-size:11px}.module-info strong{font-size:19px}.hero-label{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.bottom-nav,.site-header,.toast{display:none}main{padding:0}.view[hidden]{display:none!important}.module-card{break-inside:avoid}.progress-hero{break-inside:avoid}}
+
+/* Tap-to-speak targets (Luna hotfix) */
+.tap-speak { cursor: pointer; }
+.tap-speak:active { opacity: 0.6; }
+.word-en svg { width: 0.55em; height: 0.55em; vertical-align: baseline; opacity: 0.55; }

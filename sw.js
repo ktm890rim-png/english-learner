@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "english-learner-v1.1";
+const CACHE_NAME = "english-learner-v1.2";
 const APP_FILES = ["./", "./index.html", "./style.css", "./app.js", "./data.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 const APP_URLS = new Set(APP_FILES.map((file) => new URL(file, self.registration.scope).href));
 const INDEX_URL = new URL("./index.html", self.registration.scope).href;

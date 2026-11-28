@@ -185,7 +185,7 @@ function renderWords(focusId) {
     const matches = items.filter((w) => w.group === group);
     return `<section class="study-group">${groupHeading(group, matches.length + " 个")}<div class="word-grid">${matches.map((word) => {
       const isLearned = learned.has(word.id);
-      return `<article class="word-card${isLearned ? " learned" : ""}"><div class="word-top"><div><h3 class="word-en" lang="en">${escapeHTML(word.en)}</h3><p class="ipa" lang="en">${escapeHTML(word.ipa)}</p></div><div><button class="learn-toggle" id="learn-${word.id}" data-learn="${word.id}" aria-pressed="${isLearned}" aria-label="${isLearned ? "已学会" : "标记已学会"} ${escapeHTML(word.en)}${isLearned ? "，点击改为未学会" : ""}">${icon("check")}</button><span class="learn-text">${isLearned ? "已学会" : "学会了？"}</span></div></div><p class="word-meaning">${escapeHTML(word.zh)}</p><div class="word-example"><p lang="en">${escapeHTML(word.example)}</p><p class="translation">${escapeHTML(word.translation)}</p></div><div class="word-actions"><button class="button secondary" data-word-speak="${word.id}" data-speech-type="word" aria-label="朗读单词 ${escapeHTML(word.en)}">${icon("sound")} 朗读单词</button><button class="button secondary" data-word-speak="${word.id}" data-speech-type="example" aria-label="朗读 ${escapeHTML(word.en)} 的例句">${icon("chat")} 朗读例句</button></div></article>`;
+      return `<article class="word-card${isLearned ? " learned" : ""}"><div class="word-top"><div><h3 class="word-en tap-speak" lang="en" data-tap-speak="${word.id}" data-tap-type="word" title="点一下听读音">${escapeHTML(word.en)} ${icon("sound")}</h3><p class="ipa" lang="en">${escapeHTML(word.ipa)}</p></div><div><button class="learn-toggle" id="learn-${word.id}" data-learn="${word.id}" aria-pressed="${isLearned}" aria-label="${isLearned ? "已学会" : "标记已学会"} ${escapeHTML(word.en)}${isLearned ? "，点击改为未学会" : ""}">${icon("check")}</button><span class="learn-text">${isLearned ? "已学会" : "学会了？"}</span></div></div><p class="word-meaning">${escapeHTML(word.zh)}</p><div class="word-example"><p lang="en" class="tap-speak" data-tap-speak="${word.id}" data-tap-type="example" title="点一下听例句">${escapeHTML(word.example)}</p><p class="translation">${escapeHTML(word.translation)}</p></div><div class="word-actions"><button class="button secondary" data-word-speak="${word.id}" data-speech-type="word" aria-label="朗读单词 ${escapeHTML(word.en)}">${icon("sound")} 朗读单词</button><button class="button secondary" data-word-speak="${word.id}" data-speech-type="example" aria-label="朗读 ${escapeHTML(word.en)} 的例句">${icon("chat")} 朗读例句</button></div></article>`;
     }).join("")}</div></section>`;
   }).join("") : '<div class="empty-state"><strong>这里还没有单词</strong><p>换一个主题、学习状态，或试试其他关键词。</p></div>';
   if (focusId) {
@@ -319,6 +319,14 @@ document.addEventListener("click", (event) => {
     renderWords(d.learn);
   } else if (d.mode) setMode(d.mode);
   else if (d.exerciseSpeak) speak(exercise.en);
+});
+/* Tap the big word itself (or the example sentence) to hear it — no need to
+   hunt for the speak buttons. */
+document.addEventListener("click", (event) => {
+  const tap = event.target.closest("[data-tap-speak]");
+  if (!tap) return;
+  const word = wordMap.get(tap.dataset.tapSpeak);
+  if (word) speak(tap.dataset.tapType === "example" ? word.example : word.en);
 });
 $("word-search").addEventListener("input", () => renderWords());
 $("word-status").addEventListener("change", () => renderWords());
