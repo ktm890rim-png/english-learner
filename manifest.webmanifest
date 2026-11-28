@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "英语从零开始",
+  "short_name": "学英语",
+  "description": "给零基础学习者的离线英语小课堂。48个音标、240个单词、60个日常句子。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#b74b24",
+  "categories": ["education"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
